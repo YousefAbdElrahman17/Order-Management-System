@@ -2,14 +2,14 @@ package main.java.com.shop.payment;
 
 public class CashOnDelivery implements PaymentMethod {
 
-    public String getPaymentName(){
+    public String getName(){
         return "Cash on Delivery";
     }
 
-    public double calculatePaymentFee(double orderTotal){
+    public double calculateFee(double orderTotal){
         return 25;
     }
-    public boolean payPayment(double amount){
+    public boolean pay(double amount){
         return amount>=5000.00;
     }
 

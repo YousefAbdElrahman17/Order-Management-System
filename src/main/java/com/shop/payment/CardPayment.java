@@ -26,14 +26,14 @@ public class CardPayment implements PaymentMethod{
         this.availableLimit=availableLimit;
     }
 
-    public String getPaymentName(){
+    public String getName(){
 //        long digits = Long.parseLong(cardNumber)/10000;
         return "Card ending "+ cardNumber.substring(12);
     }
-    public double calculatePaymentFee(double orderTotal){
+    public double calculateFee(double orderTotal){
         return (orderTotal*2/100);
     }
-    public boolean payPayment(double amount){
+    public boolean pay(double amount){
         if(amount<0 || !Double.isFinite(amount)) {
             return false;
         }

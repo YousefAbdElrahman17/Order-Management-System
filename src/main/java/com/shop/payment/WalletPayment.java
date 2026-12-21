@@ -21,13 +21,13 @@ public class WalletPayment implements PaymentMethod{
         this.balance=balance;
     }
 
-    public String getPaymentName(){
+    public String getName(){
         return "Wallet "+phoneNumber;
     }
-    public double calculatePaymentFee(double orderTotal){
+    public double calculateFee(double orderTotal){
         return 0.00;
     }
-    public boolean payPayment(double amount){
+    public boolean pay(double amount){
         if(amount<0 || !Double.isFinite(amount)){
             return false;
         }
