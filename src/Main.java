@@ -1,9 +1,12 @@
 import main.java.com.shop.control.Order;
 import main.java.com.shop.control.OrderItem;
 import main.java.com.shop.control.Store;
+import main.java.com.shop.enums.OrderStatus;
 import main.java.com.shop.product.*;
 import static main.java.com.shop.helper.HelperMethods.*;
 //import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -80,12 +83,12 @@ public class Main {
         try {
             System.out.print("Order ID: ");
             String orderId = readNonBlankThrows(in);
+            Order order = store.findOrder(orderId);
             System.out.print("Product ID: ");
             String productId = readNonBlankThrows(in);
+            Product product = store.findProduct(productId);
             System.out.print("Quantity: ");
             int quantity = readIntThrows(in);
-            Product product = store.findProduct(productId);
-            Order order = store.findOrder(orderId);
             OrderItem newItem = order.addItem(product, quantity);
             System.out.print("Added " + quantity + " x " + product.getName() + " to " + orderId + ". Now: quantity " + newItem.getQuantity() + ", ");
             System.out.printf("%-10s %8.2f%n", "line total", newItem.getTotal());
@@ -98,9 +101,9 @@ public class Main {
         try {
             System.out.print("Order ID: ");
             String orderId = readNonBlankThrows(in);
+            Order order = store.findOrder(orderId);
             System.out.print("Product ID: ");
             String productId = readNonBlankThrows(in);
-            Order order = store.findOrder(orderId);
             order.removeItem(productId);
             System.out.print("Removed " +productId+ " from " +orderId+ ". ");
             System.out.printf("%-10s %8.2f%n", "New total:",order.calculateTotal());
@@ -109,12 +112,41 @@ public class Main {
         }
     }
 
-    public static void viewOrderDetails(){
+    public static void viewOrderDetails(Store store){
+        try{
+            System.out.print("Order ID: ");
+            String orderId = readNonBlankThrows(in);
+            Order order = store.findOrder(orderId);
+            // order.isEmpty => boolean
+            System.out.println("------------------------------------------");
+            System.out.println("Order: "+orderId+"              Customer: "+order.getCustomerName());
+            System.out.println("Status: "+order.getStatus()+" ("+order.getStatus().getLabel()+")");
+            System.out.println("------------------------------------------");
+            System.out.printf("%-2s %-25s %-3s %-10s","#","Product","Qty","Line Total");
 
+            System.out.println("------------------------------------------");
+            System.out.printf("");
+        }catch(IllegalStateException | IllegalArgumentException e){
+            System.out.println("Error: "+e.getMessage());
+        }
     }
 
-    public static void payForOrder(){
+    public static void payForOrder(Store store){
+        try{
+            System.out.print("Order ID: ");
+            String orderId = readNonBlankThrows(in);
+            System.out.println("Order total: "+store.findOrder(orderId).calculateTotal());
+            System.out.print("Payment method: 1. Cash on Delivery  2. Card  3. Wallet\nChoose method: ");
+            int choice = readInt(in);
+            if(choice>3 || choice<1){
+                chooseDefault();
+                return;
+            }
+            helpPayMethod(choice);
 
+        }catch(IllegalArgumentException | IllegalStateException e){
+            System.out.println("Error: "+e.getMessage());
+        }
     }
 
     public static void shipOrder(Store store){
@@ -177,4 +209,13 @@ public class Main {
     public static void chooseDefault(){
         System.out.println("Invalid option. Please choose a number from the menu.");
     }
+
+    public static void helpPayMethod(int choice){
+        switch(choice){
+
+        }
+
+
+    }
+
 }
