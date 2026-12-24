@@ -1,7 +1,5 @@
 package main.java.com.shop.product;
 
-import static main.java.com.shop.helper.HelperMethods.*;
-
 public abstract class Product {
 
     private final String id;

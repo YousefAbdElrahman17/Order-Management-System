@@ -1,0 +1,161 @@
+import main.java.com.shop.control.Order;
+import main.java.com.shop.control.Store;
+import main.java.com.shop.enums.OrderStatus;
+import main.java.com.shop.product.*;
+import static main.java.com.shop.helper.HelperMethods.*;
+
+import java.awt.*;
+import java.sql.SQLOutput;
+import java.util.Scanner;
+
+public class Main {
+
+    static Scanner in = new Scanner(System.in);
+
+    public static void main(){
+
+
+
+        Store store = new Store();
+        
+
+        menu: while(true){
+            System.out.print("""
+                    ===== ShopEase order manager =====
+                    1. View products
+                    2. Create new order
+                    3. Add product to order
+                    4. Remove product from order
+                    5. View order details
+                    6. pay for order
+                    7. Ship order
+                    8. Mark order as delivered
+                    9. Cancel order
+                    10.View all orders
+                    0.Exit
+                    """);
+            System.out.print("Choose an option: ");
+            int choice = readInt(in);
+            switch(choice){
+                case 1 -> viewProducts(store);
+                case 2 -> createNewOrder(store);
+//                case 3 ->
+//                case 4 ->
+//                case 5 ->
+//                case 6 ->
+                case 7 -> shipOrder(store);
+                case 8 -> markOrderAsDelivered(store);
+                case 9 -> cancelOrder(store);
+                case 10-> viewAllOrders(store);
+                case 0 -> {
+                    exit();
+                    break menu;
+                }
+                default -> chooseDefault();
+            }
+        }
+    }
+
+
+    public static void viewProducts(Store store) {
+        System.out.println("--- Product Catalog ---");
+        System.out.printf("%-5s %-20s %10s   %-25s%n","ID","Name","Price","Pricing");
+        for(Product product: store.getCatalog()){
+            System.out.printf("%-5s %-20s  %10.2f   %-40s %n",
+                    product.getId(),
+                    product.getName(),
+                    product.getBasePrice(),
+                    product.getPriceNote()
+                    );
+        }
+    }
+
+    public static void createNewOrder(Store store){
+        System.out.print("Enter customer name: ");
+        String customerName = in.nextLine();
+        if(customerName==null || customerName.isBlank()){
+            System.out.println("Error, invalid customer name, no order is created");
+            return;
+        }
+        Order currentOrder = store.createOrder(customerName);
+        System.out.println("Order "+currentOrder.getOrderId()+ " created for "+customerName+". Status: "+currentOrder.getStatus());
+    }
+
+    public static void addProductToOrder(Order order){
+
+
+    }
+
+    public static void removeProductFromOrder(){
+
+    }
+
+    public static void viewOrderDetails(){
+
+    }
+
+    public static void payForOrder(){
+
+    }
+
+    public static void shipOrder(Store store){
+        try {
+            System.out.print("Order ID: ");
+            String orderId = readNonBlankThrows(in);
+            Order order = store.findOrder(orderId);
+            order.ship();
+            System.out.println("Order "+orderId+" is now SHIPPED.");
+        }
+        catch(IllegalArgumentException | IllegalStateException e){
+            System.out.println("Error: "+e.getMessage());
+        }
+    }
+
+    public static void markOrderAsDelivered(Store store){
+        try {
+            System.out.print("Order ID: ");
+            String orderId = in.nextLine();
+            Order order = store.findOrder(orderId);
+            order.deliver();
+            System.out.println("Order " + orderId + " is now DELIVERED.");
+        }catch(IllegalArgumentException | IllegalStateException e){
+            System.out.println("Error: "+e.getMessage());
+        }
+    }
+
+    public static void cancelOrder(Store store){
+        try {
+            System.out.print("Order ID: ");
+            String orderId = in.nextLine();
+            Order order = store.findOrder(orderId);
+            double refund = order.cancel();
+            System.out.println("Order " + orderId + " is now CANCELLED.");
+            if(refund!=0.00) {
+                System.out.printf("%-6s %6.2f %-15s %4.2f %-15s%n", "Refund:", refund, "(the payment fee of", order.getPaymentFee(), "is not refunded)");
+            }
+            }catch(IllegalArgumentException | IllegalStateException e){
+            System.out.println("Error: "+e.getMessage());
+        }
+    }
+
+    public static void viewAllOrders(Store store) {
+        System.out.println("--- All Orders ---");
+        System.out.printf("%-10s %-20s %-5s   %-8s %-10s%n","Order ID","Customer","Lines","Total","Status");
+        for (Order order : store.getAllOrders()) {
+            System.out.printf("%-10s %-20s %-5d %6.2f     %-10s%n",
+                    order.getOrderId(),
+                    order.getCustomerName(),
+                    order.getItems().size(),
+                    order.calculateTotal(),
+                    order.getStatus()
+                    );
+        }
+    }
+
+    public static void exit(){
+        System.out.println("Goodbye!");
+    }
+    public static void chooseDefault(){
+        System.out.println("Invalid option. Please choose a number from the menu.");
+    }
+}
