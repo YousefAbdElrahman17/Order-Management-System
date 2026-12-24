@@ -122,7 +122,7 @@ public class Order {
             status = OrderStatus.SHIPPED;
             return;
         }
-        throw new IllegalStateException("Cannot move order "+ orderId +" from "+ status +" to SHIPPED.");
+        throw new IllegalStateException("Cannot move order "+ orderId +" from "+ status +" to SHIPPED, order not PAID.");
     }
 
     public void deliver(){
@@ -130,7 +130,7 @@ public class Order {
             status = OrderStatus.DELIVERED;
             return;
         }
-        throw new IllegalStateException("Cannot move order "+ orderId +" from "+ status +" to DELIVERED.");
+        throw new IllegalStateException("Cannot move order "+ orderId +" from "+ status +" to DELIVERED, Order not SHIPPED.");
     }
 
     public double cancel(){
