@@ -1,11 +1,9 @@
 import main.java.com.shop.control.Order;
+import main.java.com.shop.control.OrderItem;
 import main.java.com.shop.control.Store;
-import main.java.com.shop.enums.OrderStatus;
 import main.java.com.shop.product.*;
 import static main.java.com.shop.helper.HelperMethods.*;
-
-import java.awt.*;
-import java.sql.SQLOutput;
+//import java.awt.*;
 import java.util.Scanner;
 
 public class Main {
@@ -14,10 +12,7 @@ public class Main {
 
     public static void main(){
 
-
-
         Store store = new Store();
-        
 
         menu: while(true){
             System.out.print("""
@@ -39,10 +34,10 @@ public class Main {
             switch(choice){
                 case 1 -> viewProducts(store);
                 case 2 -> createNewOrder(store);
-//                case 3 ->
-//                case 4 ->
-//                case 5 ->
-//                case 6 ->
+//                case 3 -> addProductToOrder();
+//                case 4 -> removeProductFromOrder();
+//                case 5 -> viewOrderDetails();
+//                case 6 -> payForOrder();
                 case 7 -> shipOrder(store);
                 case 8 -> markOrderAsDelivered(store);
                 case 9 -> cancelOrder(store);
@@ -81,13 +76,37 @@ public class Main {
         System.out.println("Order "+currentOrder.getOrderId()+ " created for "+customerName+". Status: "+currentOrder.getStatus());
     }
 
-    public static void addProductToOrder(Order order){
-
-
+    public static void addProductToOrder(Store store) {
+        try {
+            System.out.print("Order ID: ");
+            String orderId = readNonBlankThrows(in);
+            System.out.print("Product ID: ");
+            String productId = readNonBlankThrows(in);
+            System.out.print("Quantity: ");
+            int quantity = readIntThrows(in);
+            Product product = store.findProduct(productId);
+            Order order = store.findOrder(orderId);
+            OrderItem newItem = order.addItem(product, quantity);
+            System.out.print("Added " + quantity + " x " + product.getName() + " to " + orderId + ". Now: quantity " + newItem.getQuantity() + ", ");
+            System.out.printf("%-10s %8.2f%n", "line total", newItem.getTotal());
+        }catch(IllegalArgumentException | IllegalStateException e){
+            System.out.println("Error: "+e.getMessage());
+        }
     }
 
-    public static void removeProductFromOrder(){
-
+    public static void removeProductFromOrder(Store store){
+        try {
+            System.out.print("Order ID: ");
+            String orderId = readNonBlankThrows(in);
+            System.out.print("Product ID: ");
+            String productId = readNonBlankThrows(in);
+            Order order = store.findOrder(orderId);
+            order.removeItem(productId);
+            System.out.print("Removed " +productId+ " from " +orderId+ ". ");
+            System.out.printf("%-10s %8.2f%n", "New total:",order.calculateTotal());
+        }catch(IllegalArgumentException | IllegalStateException e){
+            System.out.println("Error: "+e.getMessage());
+        }
     }
 
     public static void viewOrderDetails(){
