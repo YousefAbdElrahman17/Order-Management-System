@@ -1,0 +1,626 @@
+OrderManagement/OrderManagementSystem/out/production/OrderManagementSystem Main
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 2
+Enter customer name: kamel maher
+Order ORD-1001 created for kamel maher. Status: PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: mazen osama
+Must be a number, try again: 2
+Enter customer name: mazen osama
+Order ORD-1002 created for mazen osama. Status: PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 2
+Enter customer name: maher ali
+Order ORD-1003 created for maher ali. Status: PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 5
+Order ID: ord-1004
+Error: Order not found: ord-1004
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 5
+Order ID: ord-1002
+------------------------------------------
+Order: ORD-1002              Customer: mazen osama
+Status: PENDING (Waiting for payment)
+(no items yet)
+Total: 0.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 6
+Order ID: ord-1002
+Order total:   0.00
+Cannot pay for an empty order.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 7
+Order ID: ord-1002
+Error: Cannot move order ORD-1002 from PENDING to SHIPPED, order not PAID.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 8
+Order ID: ord-1002
+Error: Cannot move order ORD-1002 from PENDING to DELIVERED, Order not SHIPPED.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 10
+--- All Orders ---
+Order ID   Customer             Lines   Total    Status
+ORD-1001   kamel maher          0       0.00     PENDING
+ORD-1002   mazen osama          0       0.00     PENDING
+ORD-1003   maher ali            0       0.00     PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 1
+--- Product Catalog ---
+ID    Name                      Price   Pricing
+P1    Wireless Mouse            350.00   Standard price.
+P2    USB-C Cable               120.00   10.0% off when buying 5 or more.
+P3    Glass Vase                480.00   + 30.0 packing fee per unit.
+P4    Notebook A5                45.00   15.0% off when buying 10 or more.
+P5    Desk Lamp                 900.00   Standard price.
+P6    Ceramic Mug Set           260.00   + 20.0 packing fee per unit.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1001
+Product ID: p2
+Quantity: 2
+Added 2 x USB-C Cable to ORD-1001. Now: quantity 2, line total   240.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1001
+Product ID: p2
+Quantity: 5
+Added 5 x USB-C Cable to ORD-1001. Now: quantity 7, line total   756.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1001
+Product ID: p70
+Error: Product not found: p70
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1001
+Product ID: p5
+Quantity: 3
+Added 3 x Desk Lamp to ORD-1001. Now: quantity 3, line total  2700.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 5
+Order ID: ord-1001
+------------------------------------------
+Order: ORD-1001              Customer: kamel maher
+Status: PENDING (Waiting for payment)
+------------------------------------------
+#  Product              Qty Line Total
+ 1 USB-C Cable            7 756.00
+ 2 Desk Lamp              3 2700.00
+------------------------------------------
+Order total: 3456.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 10
+--- All Orders ---
+Order ID   Customer             Lines   Total    Status
+ORD-1001   kamel maher          2     3456.00     PENDING
+ORD-1002   mazen osama          0       0.00     PENDING
+ORD-1003   maher ali            0       0.00     PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1002
+Product ID: p2
+Quantity: 10
+Added 10 x USB-C Cable to ORD-1002. Now: quantity 10, line total  1080.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1003
+Product ID: p4
+Quantity: 61
+Error: Quantity must be between 1 and 50
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1003
+Product ID: p5
+Quantity: 18
+Added 18 x Desk Lamp to ORD-1003. Now: quantity 18, line total 16200.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 5
+Order ID: ord-1001
+------------------------------------------
+Order: ORD-1001              Customer: kamel maher
+Status: PENDING (Waiting for payment)
+------------------------------------------
+#  Product              Qty Line Total
+ 1 USB-C Cable            7 756.00
+ 2 Desk Lamp              3 2700.00
+------------------------------------------
+Order total: 3456.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 3
+Order ID: ord-1001
+Product ID: p3
+Quantity: 19
+Added 19 x Glass Vase to ORD-1001. Now: quantity 19, line total  9690.00
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 10
+--- All Orders ---
+Order ID   Customer             Lines   Total    Status
+ORD-1001   kamel maher          3     13146.00     PENDING
+ORD-1002   mazen osama          1     1080.00     PENDING
+ORD-1003   maher ali            1     16200.00     PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 6
+Order ID: ord-1001
+Order total: 13146.00
+Payment method: 1. Cash on Delivery  2. Card  3. Wallet
+Choose method: 2
+Card holder name: Mazen
+Card number: 1111999900005555
+Available limit: 900000
+Payment successful with Card ending 5555.
+Order total: 13146.00 | Fee: 262.92 | Amount charged: 13408.92
+Order ORD-1001 is now PAID.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 10
+--- All Orders ---
+Order ID   Customer             Lines   Total    Status
+ORD-1001   kamel maher          3     13146.00     PAID
+ORD-1002   mazen osama          1     1080.00     PENDING
+ORD-1003   maher ali            1     16200.00     PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 6
+Order ID: ord-1002
+Order total: 1080.00
+Payment method: 1. Cash on Delivery  2. Card  3. Wallet
+Choose method: 1
+Payment declined by Cash on Delivery. Order ORD-1002 is still PENDING.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 10
+--- All Orders ---
+Order ID   Customer             Lines   Total    Status
+ORD-1001   kamel maher          3     13146.00     PAID
+ORD-1002   mazen osama          1     1080.00     PENDING
+ORD-1003   maher ali            1     16200.00     PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 6
+Order ID: ord-1002
+Order total: 1080.00
+Payment method: 1. Cash on Delivery  2. Card  3. Wallet
+Choose method: 3
+Phone number: vrbr
+Balance: 100999
+Error: Phone number must be 11 digits, starting with "01".
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 6
+Order ID: ord-1002
+Order total: 1080.00
+Payment method: 1. Cash on Delivery  2. Card  3. Wallet
+Choose method: 3
+Phone number: 01999911133
+Balance: 9000190
+Payment successful with Wallet 01999911133.
+Order total: 1080.00 | Fee: 0.00 | Amount charged: 1080.00
+Order ORD-1002 is now PAID.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 7
+Order ID: ord-1003
+Error: Cannot move order ORD-1003 from PENDING to SHIPPED, order not PAID.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 7
+Order ID: ord-1002
+Order ORD-1002 is now SHIPPED.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 8
+Order ID: ord-1001
+Error: Cannot move order ORD-1001 from PAID to DELIVERED, Order not SHIPPED.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 8
+Order ID: ord-1002
+Order ORD-1002 is now DELIVERED.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 9
+Order ID: ord-1002
+Error: Cannot move orderORD-1002 from DELIVERED to CANCELLED.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 10
+--- All Orders ---
+Order ID   Customer             Lines   Total    Status
+ORD-1001   kamel maher          3     13146.00     PAID
+ORD-1002   mazen osama          1     1080.00     DELIVERED
+ORD-1003   maher ali            1     16200.00     PENDING
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 9
+Order ID: ord-1003
+Order ORD-1003 is now CANCELLED.
+===== ShopEase order manager =====
+1. View products
+2. Create new order
+3. Add product to order
+4. Remove product from order
+5. View order details
+6. pay for order
+7. Ship order
+8. Mark order as delivered
+9. Cancel order
+10.View all orders
+0.Exit
+Choose an option: 0
+Goodbye!
+
+Process finished with exit code 0
