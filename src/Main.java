@@ -1,12 +1,13 @@
 import main.java.com.shop.control.Order;
 import main.java.com.shop.control.OrderItem;
 import main.java.com.shop.control.Store;
-import main.java.com.shop.enums.OrderStatus;
+import main.java.com.shop.payment.CardPayment;
+import main.java.com.shop.payment.CashOnDelivery;
+import main.java.com.shop.payment.PaymentMethod;
+import main.java.com.shop.payment.WalletPayment;
 import main.java.com.shop.product.*;
 import static main.java.com.shop.helper.HelperMethods.*;
-//import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
+
 import java.util.Scanner;
 
 public class Main {
@@ -37,10 +38,10 @@ public class Main {
             switch(choice){
                 case 1 -> viewProducts(store);
                 case 2 -> createNewOrder(store);
-//                case 3 -> addProductToOrder();
-//                case 4 -> removeProductFromOrder();
-//                case 5 -> viewOrderDetails();
-//                case 6 -> payForOrder();
+                case 3 -> addProductToOrder(store);
+                case 4 -> removeProductFromOrder(store);
+                case 5 -> viewOrderDetails(store);
+                case 6 -> payForOrder(store);
                 case 7 -> shipOrder(store);
                 case 8 -> markOrderAsDelivered(store);
                 case 9 -> cancelOrder(store);
@@ -117,15 +118,28 @@ public class Main {
             System.out.print("Order ID: ");
             String orderId = readNonBlankThrows(in);
             Order order = store.findOrder(orderId);
-            // order.isEmpty => boolean
+            int count =0;
             System.out.println("------------------------------------------");
             System.out.println("Order: "+orderId+"              Customer: "+order.getCustomerName());
             System.out.println("Status: "+order.getStatus()+" ("+order.getStatus().getLabel()+")");
+            if(order.getItems().isEmpty()){
+                System.out.println("(no items yet)");
+                System.out.printf("%-5s %4.2f%n","Total:",order.calculateTotal());
+                return;
+            }
             System.out.println("------------------------------------------");
-            System.out.printf("%-2s %-25s %-3s %-10s","#","Product","Qty","Line Total");
-
+            System.out.printf("%-2s %-20s %-3s %-10s%n","#","Product","Qty","Line Total");
+            for(OrderItem item : order.getItems()){
+                System.out.printf("%2d %-20s %3d %6.2f%n",count,item.getProduct().getName(),item.getQuantity(),item.getTotal());
+                count++;
+            }
             System.out.println("------------------------------------------");
-            System.out.printf("");
+            System.out.printf("Order total: %.2f%n", order.calculateTotal());
+            if (!order.getPaymentMethodName().isEmpty()) {
+                System.out.printf("Paid with: %s%n", order.getPaymentMethodName());
+                System.out.printf("Fee: %.2f | Amount charged: %.2f%n",
+                        order.getPaymentFee(), order.getAmountPaid());
+            }
         }catch(IllegalStateException | IllegalArgumentException e){
             System.out.println("Error: "+e.getMessage());
         }
@@ -135,14 +149,46 @@ public class Main {
         try{
             System.out.print("Order ID: ");
             String orderId = readNonBlankThrows(in);
-            System.out.println("Order total: "+store.findOrder(orderId).calculateTotal());
+            Order order = store.findOrder(orderId);
+            System.out.printf("%-12s %6.2f%n","Order total:",order.calculateTotal());
             System.out.print("Payment method: 1. Cash on Delivery  2. Card  3. Wallet\nChoose method: ");
-            int choice = readInt(in);
-            if(choice>3 || choice<1){
-                chooseDefault();
+            int choice = readIntThrows(in);
+            PaymentMethod method = null;
+
+            switch(choice){
+                case 1 -> {
+                    method = new CashOnDelivery();
+                }
+                case 2 -> {
+                    System.out.print("Card holder name: ");
+                    String name = in.nextLine();
+                    System.out.print("Card number: ");
+                    String cardNumber = in.nextLine();
+                    System.out.print("Available limit: ");
+                    double availableLimit = readDoubleThrows(in);
+                    method = new CardPayment(name,cardNumber,availableLimit);
+
+                }
+                case 3 -> {
+                    System.out.print("Phone number: ");
+                    String phoneNumber = in.nextLine();
+                    System.out.print("Balance: ");
+                    double balance = readDoubleThrows(in);
+                    method = new WalletPayment(phoneNumber,balance);
+                }
+                default -> {
+                    chooseDefault();
+                    return;
+                }
+            }
+            if(!order.pay(method)){
+                System.out.println("Payment declined by "+method.getName()+". "+"Order "+orderId+" is still PENDING.");
                 return;
             }
-            helpPayMethod(choice);
+
+            System.out.println("Payment successful with "+method.getName()+".");
+            System.out.printf("%-12s %6.2f %-5s %4.2f %-15s %6.2f%n","Order total:",order.calculateTotal(),"| Fee:",order.getPaymentFee(),"| Amount charged:",(order.calculateTotal()+order.getPaymentFee()));
+            System.out.println("Order "+orderId+" is now "+order.getStatus()+".");
 
         }catch(IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: "+e.getMessage());
@@ -210,10 +256,8 @@ public class Main {
         System.out.println("Invalid option. Please choose a number from the menu.");
     }
 
-    public static void helpPayMethod(int choice){
-        switch(choice){
+    public static void helpPayMethod(Store store,int choice){
 
-        }
 
 
     }
