@@ -51,7 +51,7 @@ public class HelperMethods {
         try {
             return Integer.parseInt(in.nextLine());
         }catch(NumberFormatException e){
-        throw new IllegalArgumentException("Invalid value.");
+        throw new IllegalArgumentException("Invalid value, must be a number");
         }
     }
 
@@ -59,7 +59,7 @@ public class HelperMethods {
         try {
             return Double.parseDouble(in.nextLine());
         }catch(NumberFormatException e){
-            throw new IllegalArgumentException("Invalid value");
+            throw new IllegalArgumentException("Invalid value, must be a number");
         }
     }
 
