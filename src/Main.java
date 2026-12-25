@@ -91,7 +91,7 @@ public class Main {
             System.out.print("Quantity: ");
             int quantity = readIntThrows(in);
             OrderItem newItem = order.addItem(product, quantity);
-            System.out.print("Added " + quantity + " x " + product.getName() + " to " + orderId + ". Now: quantity " + newItem.getQuantity() + ", ");
+            System.out.print("Added " + quantity + " x " + product.getName() + " to " + order.getOrderId() + ". Now: quantity " + newItem.getQuantity() + ", ");
             System.out.printf("%-10s %8.2f%n", "line total", newItem.getTotal());
         }catch(IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: "+e.getMessage());
@@ -106,7 +106,7 @@ public class Main {
             System.out.print("Product ID: ");
             String productId = readNonBlankThrows(in);
             order.removeItem(productId);
-            System.out.print("Removed " +productId+ " from " +orderId+ ". ");
+            System.out.print("Removed " +store.findProduct(productId).getId()+ " from " +order.getOrderId()+ ". ");
             System.out.printf("%-10s %8.2f%n", "New total:",order.calculateTotal());
         }catch(IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: "+e.getMessage());
@@ -118,9 +118,9 @@ public class Main {
             System.out.print("Order ID: ");
             String orderId = readNonBlankThrows(in);
             Order order = store.findOrder(orderId);
-            int count =0;
+            int count =1;
             System.out.println("------------------------------------------");
-            System.out.println("Order: "+orderId+"              Customer: "+order.getCustomerName());
+            System.out.println("Order: "+order.getOrderId()+"              Customer: "+order.getCustomerName());
             System.out.println("Status: "+order.getStatus()+" ("+order.getStatus().getLabel()+")");
             if(order.getItems().isEmpty()){
                 System.out.println("(no items yet)");
@@ -151,6 +151,10 @@ public class Main {
             String orderId = readNonBlankThrows(in);
             Order order = store.findOrder(orderId);
             System.out.printf("%-12s %6.2f%n","Order total:",order.calculateTotal());
+            if(order.getItems().isEmpty()){
+                System.out.println("Cannot pay for an empty order.");
+                return;
+            }
             System.out.print("Payment method: 1. Cash on Delivery  2. Card  3. Wallet\nChoose method: ");
             int choice = readIntThrows(in);
             PaymentMethod method = null;
@@ -182,13 +186,13 @@ public class Main {
                 }
             }
             if(!order.pay(method)){
-                System.out.println("Payment declined by "+method.getName()+". "+"Order "+orderId+" is still PENDING.");
+                System.out.println("Payment declined by "+method.getName()+". "+"Order "+order.getOrderId()+" is still PENDING.");
                 return;
             }
 
             System.out.println("Payment successful with "+method.getName()+".");
             System.out.printf("%-12s %6.2f %-5s %4.2f %-15s %6.2f%n","Order total:",order.calculateTotal(),"| Fee:",order.getPaymentFee(),"| Amount charged:",(order.calculateTotal()+order.getPaymentFee()));
-            System.out.println("Order "+orderId+" is now "+order.getStatus()+".");
+            System.out.println("Order "+order.getOrderId()+" is now "+order.getStatus()+".");
 
         }catch(IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: "+e.getMessage());
@@ -201,7 +205,7 @@ public class Main {
             String orderId = readNonBlankThrows(in);
             Order order = store.findOrder(orderId);
             order.ship();
-            System.out.println("Order "+orderId+" is now SHIPPED.");
+            System.out.println("Order "+order.getOrderId()+" is now SHIPPED.");
         }
         catch(IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: "+e.getMessage());
@@ -214,7 +218,7 @@ public class Main {
             String orderId = in.nextLine();
             Order order = store.findOrder(orderId);
             order.deliver();
-            System.out.println("Order " + orderId + " is now DELIVERED.");
+            System.out.println("Order " + order.getOrderId() + " is now DELIVERED.");
         }catch(IllegalArgumentException | IllegalStateException e){
             System.out.println("Error: "+e.getMessage());
         }
@@ -226,7 +230,7 @@ public class Main {
             String orderId = in.nextLine();
             Order order = store.findOrder(orderId);
             double refund = order.cancel();
-            System.out.println("Order " + orderId + " is now CANCELLED.");
+            System.out.println("Order " + order.getOrderId() + " is now CANCELLED.");
             if(refund!=0.00) {
                 System.out.printf("%-6s %6.2f %-15s %4.2f %-15s%n", "Refund:", refund, "(the payment fee of", order.getPaymentFee(), "is not refunded)");
             }
@@ -254,12 +258,6 @@ public class Main {
     }
     public static void chooseDefault(){
         System.out.println("Invalid option. Please choose a number from the menu.");
-    }
-
-    public static void helpPayMethod(Store store,int choice){
-
-
-
     }
 
 }

@@ -145,6 +145,6 @@ public class Order {
                 return refund;
             }
         }
-        throw new IllegalStateException("Cannot move order"+ orderId +"from "+ status +" to CANCELLED.");
+        throw new IllegalStateException("Cannot move order"+ orderId +" from "+ status +" to CANCELLED.");
     }
 }
