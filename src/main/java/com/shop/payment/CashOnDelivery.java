@@ -10,7 +10,7 @@ public class CashOnDelivery implements PaymentMethod {
         return 25;
     }
     public boolean pay(double amount){
-        return amount>=5000.00;
+        return amount<=5000.00;
     }
 
 
